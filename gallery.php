@@ -16,21 +16,22 @@ $gallery = [
   ['src' => './assets/g3.jpg', 'title' => 'Tiny hands, big art',    'cat' => 'Nursery',    'pos' => '50% 40%'],
   ['src' => './assets/g4.jpg', 'title' => 'Lunch with friends',     'cat' => 'Daycare',    'pos' => '50% 35%'],
   ['src' => './assets/g5.webp', 'title' => 'Learning letters',       'cat' => 'Preschool',  'pos' => '50% 55%'],
-  ['src' => './assets/g6.jpg', 'title' => 'Annual day celebration', 'cat' => 'Events',     'pos' => '50% 0%'],
-  ['src' => './assets/g6.png', 'title' => 'Garden exploration',     'cat' => 'Playground', 'pos' => '50% 70%'],
+  ['src' => './assets/g6.png', 'title' => 'Annual day celebration', 'cat' => 'Events',     'pos' => '50% 0%'],
+  ['src' => './assets/g6.jpg', 'title' => 'Garden exploration',     'cat' => 'Playground', 'pos' => '50% 70%'],
   ['src' => './assets/g8.jpg', 'title' => 'Nap time cuddles',       'cat' => 'Daycare',    'pos' => '50% 40%'],
 ];
 
-// Bento tile sizes (mobile = 2 columns, md and up = 4 columns). Pattern repeats every 8 tiles.
+// Bento tile sizes (tablet and desktop only = 4 columns). Pattern repeats every 8 tiles.
+// On phones the gallery is a swipeable carousel instead.
 $spans = [
-  0 => 'col-span-2 row-span-2',                        // big square
-  1 => '',                                             // small
-  2 => 'row-span-2',                                   // tall
-  3 => '',                                             // small
-  4 => 'col-span-2 md:col-span-1 md:row-span-2',       // wide on mobile, tall on desktop
-  5 => 'row-span-2 md:row-span-1 md:col-span-2',       // tall on mobile, wide on desktop
-  6 => 'md:row-span-2',                                // small on mobile, tall on desktop
-  7 => 'md:col-span-2',                                // small on mobile, wide on desktop
+  0 => 'md:col-span-2 md:row-span-2', // big square
+  1 => '',                            // small
+  2 => 'md:row-span-2',               // tall
+  3 => '',                            // small
+  4 => 'md:row-span-2',               // tall
+  5 => 'md:col-span-2',               // wide
+  6 => 'md:row-span-2',               // tall
+  7 => 'md:col-span-2',               // wide
 ];
 
 // Soft background behind each photo (also the placeholder if a photo is missing)
@@ -60,12 +61,38 @@ $tints = ['bg-[#f0f9e6]', 'bg-[#fff6dc]', 'bg-[#f1eafa]', 'bg-[#e8f5ff]'];
       </a>
     </div>
 
-    <!-- Bento grid -->
-    <ul class="mt-8 grid auto-rows-[130px] grid-flow-dense grid-cols-2 gap-3 sm:mt-10 sm:auto-rows-[180px] sm:gap-4 md:grid-cols-4 lg:auto-rows-[230px]">
+    <!-- ===== PHONES ONLY: swipeable carousel ===== -->
+    <div class="mt-8 md:hidden" role="region" aria-roledescription="carousel" aria-label="Photo gallery">
+      <ul data-track class="-mx-4 flex snap-x snap-mandatory scroll-pl-4 gap-3 overflow-x-auto scroll-smooth px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <?php foreach ($gallery as $i => $g): ?>
+        <li class="shrink-0 basis-[80%] snap-start">
+          <button type="button" data-open="<?= $i ?>" aria-label="View photo: <?= htmlspecialchars($g['title']) ?>"
+                  class="group relative block aspect-[4/5] w-full overflow-hidden rounded-[1.5rem] <?= $tints[$i % 4] ?> text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-purple/40">
+            <img src="<?= htmlspecialchars($g['src']) ?>" alt="<?= htmlspecialchars($g['title']) ?>" loading="lazy"
+                 onerror="this.style.display='none'"
+                 style="object-position: <?= htmlspecialchars($g['pos'] ?? '50% 30%') ?>"
+                 class="absolute inset-0 h-full w-full object-cover" />
+            <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-navy/80 via-brand-navy/30 to-transparent px-4 pb-4 pt-14">
+              <span class="block text-[11px] font-semibold uppercase tracking-wider text-brand-green"><?= htmlspecialchars($g['cat']) ?></span>
+              <span class="mt-0.5 block text-base font-bold text-white"><?= htmlspecialchars($g['title']) ?></span>
+            </span>
+          </button>
+        </li>
+        <?php endforeach; ?>
+      </ul>
+
+      <!-- Progress bar -->
+      <div class="mt-5 h-1 w-full overflow-hidden rounded-full bg-brand-navy/10" aria-hidden="true">
+        <div data-progress class="h-full rounded-full bg-brand-purple transition-[margin] duration-150" style="width:30%"></div>
+      </div>
+    </div>
+
+    <!-- ===== TABLET + DESKTOP: bento grid ===== -->
+    <ul class="mt-10 hidden auto-rows-[180px] grid-flow-dense gap-4 md:grid md:grid-cols-4 lg:auto-rows-[230px]">
       <?php foreach ($gallery as $i => $g): ?>
       <li class="<?= $spans[$i % 8] ?>">
         <button type="button" data-open="<?= $i ?>" aria-label="View photo: <?= htmlspecialchars($g['title']) ?>"
-                class="group relative block h-full w-full overflow-hidden rounded-[1.5rem] sm:rounded-[2rem] <?= $tints[$i % 4] ?> text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-purple/40">
+                class="group relative block h-full w-full overflow-hidden rounded-[2rem] <?= $tints[$i % 4] ?> text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-purple/40">
           <img src="<?= htmlspecialchars($g['src']) ?>" alt="<?= htmlspecialchars($g['title']) ?>" loading="lazy"
                onerror="this.style.display='none'"
                style="object-position: <?= htmlspecialchars($g['pos'] ?? '50% 30%') ?>"
@@ -76,8 +103,8 @@ $tints = ['bg-[#f0f9e6]', 'bg-[#fff6dc]', 'bg-[#f1eafa]', 'bg-[#e8f5ff]'];
             <span class="block px-0 pb-9 text-sm font-bold text-white"><?= htmlspecialchars($g['title']) ?></span>
           </span>
 
-          <!-- Category chip (always visible, works on touch screens; sits above the overlay) -->
-          <span class="absolute bottom-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-semibold text-brand-navy sm:text-xs">
+          <!-- Category chip (sits above the overlay) -->
+          <span class="absolute bottom-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-brand-navy">
             <?= htmlspecialchars($g['cat']) ?>
           </span>
         </button>
@@ -120,6 +147,28 @@ $tints = ['bg-[#f0f9e6]', 'bg-[#fff6dc]', 'bg-[#f1eafa]', 'bg-[#e8f5ff]'];
     if (!root) return;
 
     var items = <?= json_encode($gallery, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?>;
+
+    /* ---------- Phone carousel progress bar ---------- */
+    var track = root.querySelector('[data-track]');
+    var bar = root.querySelector('[data-progress]');
+    function updateBar() {
+      if (!track || !bar || track.offsetParent === null) return;
+      var max = Math.max(0, track.scrollWidth - track.clientWidth);
+      var w = Math.max(15, Math.min(100, (track.clientWidth / track.scrollWidth) * 100));
+      var progress = max > 0 ? track.scrollLeft / max : 0;
+      bar.style.width = w + '%';
+      bar.style.marginLeft = (progress * (100 - w)) + '%';
+    }
+    if (track) {
+      var ticking = false;
+      track.addEventListener('scroll', function () {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () { updateBar(); ticking = false; });
+      }, { passive: true });
+      window.addEventListener('resize', updateBar);
+      updateBar();
+    }
 
     var lb = root.querySelector('[data-lb]');
     var lbImg = lb.querySelector('[data-lb-img]');
