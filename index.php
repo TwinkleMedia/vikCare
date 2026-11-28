@@ -458,6 +458,11 @@
   </div>
 </section>
 
+
+<?php 
+include "./gallery.php"
+?>
+
 <?php
 /*
   ===== CLIENT TESTIMONIALS =====
