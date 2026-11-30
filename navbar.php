@@ -125,7 +125,7 @@
         <div class="invisible absolute left-0 top-full z-50 w-56 translate-y-2 rounded-xl bg-white py-2 opacity-0 shadow-lg ring-1 ring-black/5 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
 
           <a href="#" class="block px-4 py-3 text-sm text-brand-navy hover:bg-gray-50 hover:text-brand-purple">
-          Playground 
+          Playgroup
           </a>
 
           <a href="#" class="block px-4 py-3 text-sm text-brand-navy hover:bg-gray-50 hover:text-brand-purple">
@@ -268,19 +268,24 @@
 
           <li>
             <a href="#" class="block rounded-lg px-3 py-2.5 text-sm text-brand-navy hover:bg-gray-50">
-              Education
+              Playgroup
             </a>
           </li>
 
           <li>
             <a href="#" class="block rounded-lg px-3 py-2.5 text-sm text-brand-navy hover:bg-gray-50">
-              Healthcare
+              Nursery
             </a>
           </li>
 
           <li>
             <a href="#" class="block rounded-lg px-3 py-2.5 text-sm text-brand-navy hover:bg-gray-50">
-              Skill Development
+              preschool
+            </a>
+          </li>
+           <li>
+            <a href="#" class="block rounded-lg px-3 py-2.5 text-sm text-brand-navy hover:bg-gray-50">
+               Daycare
             </a>
           </li>
 
