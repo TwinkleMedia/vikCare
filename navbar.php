@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -71,6 +70,82 @@
 
 <body class="font-sans">
 
+<!-- ========== TOP BAR (scrolls away; navbar below stays sticky) ========== -->
+<div class="bg-brand-navy text-white">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2 text-xs sm:gap-3 sm:px-6 sm:text-[13px] lg:px-8">
+
+    <!-- Contact info -->
+    <div class="flex min-w-0 items-center gap-3 sm:gap-6">
+
+      <!-- Phone: replace the number in both places -->
+      <a href="tel:+919999999999"
+        class="flex items-center gap-2 transition hover:text-brand-green"
+        aria-label="Call us">
+        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/>
+        </svg>
+        <span class="whitespace-nowrap font-medium">+91 99999 99999</span>
+      </a>
+
+      <!-- Email: replace the address in both places -->
+      <a href="mailto:info@example.com"
+        class="flex items-center gap-2 transition hover:text-brand-green"
+        aria-label="Email us">
+        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4.2l-8 5-8-5V6l8 5 8-5v2.2z"/>
+        </svg>
+        <span class="hidden font-medium md:inline">info@example.com</span>
+      </a>
+
+    </div>
+
+    <!-- Social + Admission Enquiry -->
+    <div class="flex shrink-0 items-center gap-3 sm:gap-4">
+
+      <ul class="hidden items-center gap-1 sm:flex">
+        <li>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"
+            aria-label="Facebook"
+            class="flex h-7 w-7 items-center justify-center rounded-full transition hover:bg-white/15 hover:text-brand-green">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.6-1.5h1.7V3.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V13h2.7v8h3.1z"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"
+            aria-label="YouTube"
+            class="flex h-7 w-7 items-center justify-center rounded-full transition hover:bg-white/15 hover:text-brand-green">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M21.6 7.2a2.5 2.5 0 00-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 002.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 001.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 001.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3-5.2 3z"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"
+            aria-label="Instagram"
+            class="flex h-7 w-7 items-center justify-center rounded-full transition hover:bg-white/15 hover:text-brand-green">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+        </li>
+      </ul>
+
+      <a href="https://www.learningcurveindia.co.in/contacts.php"
+        target="_blank" rel="noopener noreferrer"
+        class="whitespace-nowrap rounded-full bg-brand-green px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-white hover:text-brand-navy sm:px-4 sm:py-1 sm:text-[13px]">
+        Admission Enquiry
+      </a>
+
+    </div>
+
+  </div>
+</div>
+<!-- ========== END TOP BAR ========== -->
+
 <header class="sticky top-0 z-50 bg-white shadow-sm">
 
   <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
@@ -125,19 +200,26 @@
         <div class="invisible absolute left-0 top-full z-50 w-56 translate-y-2 rounded-xl bg-white py-2 opacity-0 shadow-lg ring-1 ring-black/5 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
 
           <a href="#" class="block px-4 py-3 text-sm text-brand-navy hover:bg-gray-50 hover:text-brand-purple">
-          Playgroup
+            Infantcare
           </a>
 
           <a href="#" class="block px-4 py-3 text-sm text-brand-navy hover:bg-gray-50 hover:text-brand-purple">
-           Nursery
+           Playground
           </a>
 
           <a href="#" class="block px-4 py-3 text-sm text-brand-navy hover:bg-gray-50 hover:text-brand-purple">
-            preschool
+            Nursery
+          </a>
+
+          <a href="#" class="block px-4 py-3 text-sm text-brand-navy hover:bg-gray-50 hover:text-brand-purple">
+            Kindergardan 
           </a>
 
           <a href="#" class="block px-4 py-3 text-sm text-brand-navy hover:bg-gray-50 hover:text-brand-purple">
             Daycare
+          </a>
+          <a href="#" class="block px-4 py-3 text-sm text-brand-navy hover:bg-gray-50 hover:text-brand-purple">
+            After School Activities 
           </a>
 
         </div>

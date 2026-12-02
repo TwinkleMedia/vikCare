@@ -9,6 +9,8 @@
   Format: 'x% y%'. Use a small y (like '50% 0%') to keep the TOP of the photo (faces),
   a big y (like '50% 100%') to keep the BOTTOM, and '50% 50%' for the center.
   If 'pos' is not set, '50% 30%' is used, which suits photos of people.
+
+  Needs the Oswald font + the "display" font family in your <head> (same as the other sections).
 */
 $gallery = [
   ['src' => './assets/g1.jpeg', 'title' => 'Story time circle',      'cat' => 'Preschool',  'pos' => '50% 40%'],
@@ -34,47 +36,38 @@ $spans = [
   7 => 'md:col-span-2',               // wide
 ];
 
-// Soft background behind each photo (also the placeholder if a photo is missing)
-$tints = ['bg-[#f0f9e6]', 'bg-[#fff6dc]', 'bg-[#f1eafa]', 'bg-[#e8f5ff]'];
+// Neutral background behind each photo (also the placeholder if a photo is missing)
+$tints = ['bg-[#f4f4f6]', 'bg-[#ebebef]'];
 ?>
-<!-- Uses the same Tailwind setup + brand colors (navy, purple, green) as your index.php -->
 <section id="gallery" aria-labelledby="gallery-heading" class="relative overflow-hidden bg-white py-14 sm:py-16 lg:py-20">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
     <!-- Header -->
-    <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-      <div class="max-w-xl">
-        <span class="inline-block rounded-full bg-brand-green/15 px-4 py-1.5 text-xs font-semibold text-brand-navy sm:text-sm">
-          Gallery
-        </span>
-        <h2 id="gallery-heading" class="mt-4 text-2xl font-extrabold leading-tight text-brand-navy sm:text-3xl lg:text-4xl">
-          Little Moments, <span class="text-brand-purple">Big Smiles</span>
-        </h2>
-        <p class="mt-3 text-sm leading-relaxed text-brand-navy/80 sm:text-base">
-          A peek into the happy days, creative play and joyful learning at VIKcare.
-        </p>
-      </div>
-
-      <a href="#" class="inline-flex w-fit items-center gap-2 rounded-full border-2 border-brand-navy px-6 py-2.5 text-sm font-semibold text-brand-navy transition hover:bg-brand-navy hover:text-white">
-        View Full Gallery
-        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
-      </a>
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 id="gallery-heading" class="font-display text-2xl font-normal uppercase tracking-[0.2em] text-brand-navy sm:text-3xl sm:tracking-[0.3em]">
+        Our Gallery
+      </h2>
+      <div class="mx-auto mt-4 h-0.5 w-14 bg-brand-purple sm:w-16"></div>
+      <p class="mt-6 text-lg font-bold text-brand-navy sm:text-xl">Little moments, big smiles</p>
+      <p class="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-brand-navy/75 sm:text-base">
+        A peek into the happy days, creative play and joyful learning at VIKcare.
+      </p>
     </div>
 
     <!-- ===== PHONES ONLY: swipeable carousel ===== -->
-    <div class="mt-8 md:hidden" role="region" aria-roledescription="carousel" aria-label="Photo gallery">
+    <div class="mt-10 md:hidden" role="region" aria-roledescription="carousel" aria-label="Photo gallery">
       <ul data-track class="-mx-4 flex snap-x snap-mandatory scroll-pl-4 gap-3 overflow-x-auto scroll-smooth px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <?php foreach ($gallery as $i => $g): ?>
         <li class="shrink-0 basis-[80%] snap-start">
           <button type="button" data-open="<?= $i ?>" aria-label="View photo: <?= htmlspecialchars($g['title']) ?>"
-                  class="group relative block aspect-[4/5] w-full overflow-hidden rounded-[1.5rem] <?= $tints[$i % 4] ?> text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-purple/40">
+                  class="group relative block aspect-[4/5] w-full overflow-hidden shadow-md shadow-brand-navy/10 <?= $tints[$i % 2] ?> text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-purple/40">
             <img src="<?= htmlspecialchars($g['src']) ?>" alt="<?= htmlspecialchars($g['title']) ?>" loading="lazy"
                  onerror="this.style.display='none'"
                  style="object-position: <?= htmlspecialchars($g['pos'] ?? '50% 30%') ?>"
                  class="absolute inset-0 h-full w-full object-cover" />
-            <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-navy/80 via-brand-navy/30 to-transparent px-4 pb-4 pt-14">
-              <span class="block text-[11px] font-semibold uppercase tracking-wider text-brand-green"><?= htmlspecialchars($g['cat']) ?></span>
-              <span class="mt-0.5 block text-base font-bold text-white"><?= htmlspecialchars($g['title']) ?></span>
+            <span class="absolute inset-x-0 bottom-0 border-b-4 border-brand-purple bg-gradient-to-t from-brand-navy/85 via-brand-navy/40 to-transparent px-4 pb-4 pt-14">
+              <span class="block font-display text-xs font-normal uppercase tracking-[0.2em] text-brand-green"><?= htmlspecialchars($g['cat']) ?></span>
+              <span class="mt-1 block font-display text-lg font-normal uppercase tracking-[0.1em] text-white"><?= htmlspecialchars($g['title']) ?></span>
             </span>
           </button>
         </li>
@@ -82,60 +75,67 @@ $tints = ['bg-[#f0f9e6]', 'bg-[#fff6dc]', 'bg-[#f1eafa]', 'bg-[#e8f5ff]'];
       </ul>
 
       <!-- Progress bar -->
-      <div class="mt-5 h-1 w-full overflow-hidden rounded-full bg-brand-navy/10" aria-hidden="true">
-        <div data-progress class="h-full rounded-full bg-brand-purple transition-[margin] duration-150" style="width:30%"></div>
+      <div class="mt-5 h-0.5 w-full overflow-hidden bg-brand-navy/10" aria-hidden="true">
+        <div data-progress class="h-full bg-brand-purple transition-[margin] duration-150" style="width:30%"></div>
       </div>
     </div>
 
     <!-- ===== TABLET + DESKTOP: bento grid ===== -->
-    <ul class="mt-10 hidden auto-rows-[180px] grid-flow-dense gap-4 md:grid md:grid-cols-4 lg:auto-rows-[230px]">
+    <ul class="mt-12 hidden auto-rows-[180px] grid-flow-dense gap-4 md:grid md:grid-cols-4 lg:auto-rows-[230px]">
       <?php foreach ($gallery as $i => $g): ?>
       <li class="<?= $spans[$i % 8] ?>">
         <button type="button" data-open="<?= $i ?>" aria-label="View photo: <?= htmlspecialchars($g['title']) ?>"
-                class="group relative block h-full w-full overflow-hidden rounded-[2rem] <?= $tints[$i % 4] ?> text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-purple/40">
+                class="group relative block h-full w-full overflow-hidden <?= $tints[$i % 2] ?> text-left shadow-sm transition duration-300 hover:shadow-xl focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-purple/40">
           <img src="<?= htmlspecialchars($g['src']) ?>" alt="<?= htmlspecialchars($g['title']) ?>" loading="lazy"
                onerror="this.style.display='none'"
                style="object-position: <?= htmlspecialchars($g['pos'] ?? '50% 30%') ?>"
                class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
 
           <!-- Title (desktop hover) -->
-          <span class="pointer-events-none absolute inset-x-0 bottom-0 hidden translate-y-2 bg-gradient-to-t from-brand-navy/80 to-transparent px-5 pt-14 opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 lg:block">
-            <span class="block px-0 pb-9 text-sm font-bold text-white"><?= htmlspecialchars($g['title']) ?></span>
+          <span class="pointer-events-none absolute inset-x-0 bottom-0 hidden translate-y-2 border-b-4 border-brand-purple bg-gradient-to-t from-brand-navy/85 to-transparent px-5 pt-14 opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 lg:block">
+            <span class="block pb-12 font-display text-base font-normal uppercase tracking-[0.1em] text-white"><?= htmlspecialchars($g['title']) ?></span>
           </span>
 
-          <!-- Category chip (sits above the overlay) -->
-          <span class="absolute bottom-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-brand-navy">
+          <!-- Category label (sits above the overlay) -->
+          <span class="absolute bottom-3 left-3 bg-white px-3 py-1 font-display text-[11px] font-normal uppercase tracking-[0.18em] text-brand-navy">
             <?= htmlspecialchars($g['cat']) ?>
           </span>
         </button>
       </li>
       <?php endforeach; ?>
     </ul>
+
+    <!-- View all -->
+    <div class="mt-10 text-center sm:mt-12">
+      <a href="#" class="inline-flex w-full items-center justify-center border-2 border-brand-navy px-8 py-3.5 font-display text-sm font-medium uppercase tracking-[0.2em] text-brand-navy transition hover:bg-brand-navy hover:text-white sm:w-auto">
+        View Full Gallery
+      </a>
+    </div>
   </div>
 
   <!-- Photo viewer (opens when a photo is clicked) -->
   <div data-lb class="fixed inset-0 z-[100] hidden items-center justify-center bg-brand-navy/95 p-4" role="dialog" aria-modal="true" aria-label="Photo viewer">
     <button type="button" data-lb-close aria-label="Close viewer"
-            class="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white hover:text-brand-navy focus:outline-none focus-visible:ring-4 focus-visible:ring-white/40">
+            class="absolute right-4 top-4 flex h-11 w-11 items-center justify-center bg-white/10 text-white transition hover:bg-white hover:text-brand-navy focus:outline-none focus-visible:ring-4 focus-visible:ring-white/40">
       <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
 
     <button type="button" data-lb-prev aria-label="Previous photo"
-            class="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white hover:text-brand-navy focus:outline-none focus-visible:ring-4 focus-visible:ring-white/40 sm:left-6">
+            class="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center bg-white/10 text-white transition hover:bg-white hover:text-brand-navy focus:outline-none focus-visible:ring-4 focus-visible:ring-white/40 sm:left-6">
       <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6l-6 6 6 6"/></svg>
     </button>
 
     <figure class="flex max-h-full max-w-5xl flex-col items-center">
-      <img data-lb-img src="" alt="" class="max-h-[75vh] w-auto max-w-full rounded-2xl object-contain" />
+      <img data-lb-img src="" alt="" class="max-h-[75vh] w-auto max-w-full object-contain" />
       <figcaption class="mt-4 text-center text-white">
-        <span data-lb-cat class="block text-[11px] font-semibold uppercase tracking-wider text-brand-green"></span>
-        <span data-lb-title class="mt-1 block text-lg font-bold"></span>
+        <span data-lb-cat class="block font-display text-xs font-normal uppercase tracking-[0.2em] text-brand-green"></span>
+        <span data-lb-title class="mt-1 block font-display text-xl font-normal uppercase tracking-[0.1em]"></span>
         <span data-lb-count class="mt-1 block text-xs text-white/70"></span>
       </figcaption>
     </figure>
 
     <button type="button" data-lb-next aria-label="Next photo"
-            class="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white hover:text-brand-navy focus:outline-none focus-visible:ring-4 focus-visible:ring-white/40 sm:right-6">
+            class="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center bg-white/10 text-white transition hover:bg-white hover:text-brand-navy focus:outline-none focus-visible:ring-4 focus-visible:ring-white/40 sm:right-6">
       <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
     </button>
   </div>
