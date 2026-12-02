@@ -71,38 +71,7 @@
   </section>
 
   <!-- ===== END HERO ===== -->
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>About</title>
 
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Oswald:wght@400;500;600&display=swap"
-    rel="stylesheet"
-  />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Figtree', 'sans-serif'],
-            display: ['Oswald', 'Arial Narrow', 'sans-serif']
-          },
-          colors: {
-            brand: { navy: '#1d2a5b', purple: '#6b3fa0', green: '#79b83b' }
-          }
-        }
-      }
-    };
-  </script>
-</head>
-
-<body class="font-sans">
 
 <!-- ===== ABOUT (copy from here to END ABOUT) ===== -->
 <!-- Needs the Oswald font + "display" font family from the <head> above -->
@@ -205,6 +174,89 @@
   </div>
 </section>
 <!-- ===== END ABOUT ===== -->
+
+
+
+<!-- ===== WHY CHOOSE US (copy from here to END WHY) ===== -->
+<!-- Needs the Oswald font + "display" font family from the <head> above -->
+<section id="why-us" aria-labelledby="why-heading" class="overflow-hidden bg-white py-14 sm:py-16 lg:py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+    <!-- Heading -->
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 id="why-heading" class="font-display text-2xl font-normal uppercase tracking-[0.2em] text-brand-navy sm:text-3xl sm:tracking-[0.3em]">
+        Why Choose Us
+      </h2>
+      <div class="mx-auto mt-4 h-0.5 w-14 bg-brand-purple sm:w-16"></div>
+      <p class="mt-6 text-lg font-bold text-brand-navy sm:text-xl">A strong start and a bright path ahead</p>
+      <p class="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-brand-navy/75 sm:text-base">
+        Four things every parent can count on when their child joins VIKcare.
+      </p>
+    </div>
+
+    <!-- Cards -->
+    <div class="mt-10 grid grid-cols-1 gap-5 sm:mt-12 sm:grid-cols-2 sm:gap-6 xl:grid-cols-4">
+
+      <!-- 1. Curriculum -->
+      <article class="group relative border-t-4 border-brand-green bg-[#f4f4f6] p-6 transition duration-300 hover:-translate-y-1 hover:bg-brand-navy hover:shadow-xl sm:p-8">
+        <span class="absolute right-5 top-4 font-display text-4xl font-normal text-brand-navy/10 transition group-hover:text-white/15" aria-hidden="true">01</span>
+        <span class="flex h-14 w-14 items-center justify-center bg-brand-purple text-white transition group-hover:bg-brand-green">
+          <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.800 2.500 4 5.500 4 9s-1.200 6.500-4 9c-2.800-2.500-4-5.500-4-9s1.200-6.500 4-9z" />
+          </svg>
+        </span>
+        <h3 class="mt-6 font-display text-lg font-normal uppercase tracking-[0.12em] text-brand-navy transition group-hover:text-white sm:text-xl">International Curriculum</h3>
+        <p class="mt-3 text-sm leading-relaxed text-brand-navy/70 transition group-hover:text-white/80">
+          Designed by experienced educators from Singapore and India, our curriculum follows the Multiple Intelligence approach. Every child learns in the way that suits them best, instead of being limited to a single style.
+        </p>
+      </article>
+
+      <!-- 2. Teachers -->
+      <article class="group relative border-t-4 border-brand-green bg-[#f4f4f6] p-6 transition duration-300 hover:-translate-y-1 hover:bg-brand-navy hover:shadow-xl sm:p-8">
+        <span class="absolute right-5 top-4 font-display text-4xl font-normal text-brand-navy/10 transition group-hover:text-white/15" aria-hidden="true">02</span>
+        <span class="flex h-14 w-14 items-center justify-center bg-brand-purple text-white transition group-hover:bg-brand-green">
+          <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 9l10-5 10 5-10 5z" /><path d="M6 11.500V16c0 1.500 2.700 3 6 3s6-1.500 6-3v-4.500M22 9v6" />
+          </svg>
+        </span>
+        <h3 class="mt-6 font-display text-lg font-normal uppercase tracking-[0.12em] text-brand-navy transition group-hover:text-white sm:text-xl">Skilled Teachers</h3>
+        <p class="mt-3 text-sm leading-relaxed text-brand-navy/70 transition group-hover:text-white/80">
+          Our teachers hold ECCED qualifications and are dedicated to meeting each child's learning needs. They also join training sessions every quarter, so your child gets a confident start and a clear path ahead.
+        </p>
+      </article>
+
+      <!-- 3. Meals -->
+      <article class="group relative border-t-4 border-brand-green bg-[#f4f4f6] p-6 transition duration-300 hover:-translate-y-1 hover:bg-brand-navy hover:shadow-xl sm:p-8">
+        <span class="absolute right-5 top-4 font-display text-4xl font-normal text-brand-navy/10 transition group-hover:text-white/15" aria-hidden="true">03</span>
+        <span class="flex h-14 w-14 items-center justify-center bg-brand-purple text-white transition group-hover:bg-brand-green">
+          <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 7c-2-2-6-1.500-7 2-1 3.500 1 9 4 11 1.500 1 2 .5 3 .5s1.500.5 3-.5c3-2 5-7.500 4-11-1-3.500-5-4-7-2z" /><path d="M12 7c0-2 1-4 3-5" />
+          </svg>
+        </span>
+        <h3 class="mt-6 font-display text-lg font-normal uppercase tracking-[0.12em] text-brand-navy transition group-hover:text-white sm:text-xl">Nutritious Meal Plans</h3>
+        <p class="mt-3 text-sm leading-relaxed text-brand-navy/70 transition group-hover:text-white/80">
+          Growing children need balanced food to stay healthy and full of energy. Our menus are planned by qualified nutritionists to match their daily nutrition and energy needs.
+        </p>
+      </article>
+
+      <!-- 4. Safety -->
+      <article class="group relative border-t-4 border-brand-green bg-[#f4f4f6] p-6 transition duration-300 hover:-translate-y-1 hover:bg-brand-navy hover:shadow-xl sm:p-8">
+        <span class="absolute right-5 top-4 font-display text-4xl font-normal text-brand-navy/10 transition group-hover:text-white/15" aria-hidden="true">04</span>
+        <span class="flex h-14 w-14 items-center justify-center bg-brand-purple text-white transition group-hover:bg-brand-green">
+          <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z" /><path d="M8.500 12l2.500 2.500 4.500-5" />
+          </svg>
+        </span>
+        <h3 class="mt-6 font-display text-lg font-normal uppercase tracking-[0.12em] text-brand-navy transition group-hover:text-white sm:text-xl">Safety, Security &amp; Hygiene</h3>
+        <p class="mt-3 text-sm leading-relaxed text-brand-navy/70 transition group-hover:text-white/80">
+          Child safety comes first. All our staff are POCSO trained, parents can check in on their child at any time through live CCTV access, and every centre follows strict hygiene standards.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+<!-- ===== END WHY ===== -->
 
   <!-- ===== OUR IMPACT ===== -->
   <!-- Uses the same Tailwind setup + brand colors (navy, purple, green) as your index.php -->
