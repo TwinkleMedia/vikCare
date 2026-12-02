@@ -1,0 +1,77 @@
+/* ===== VIKcare home page animations =====
+   Works together with animations.js. Everything is switched on only when the
+   <html> tag has the class "js-anim" (added in <head>), and never for visitors
+   who have "reduce motion" turned on, so the page is always readable. */
+
+/* ---------- Scroll reveal ---------- */
+.js-anim .rv {
+  opacity: 0;
+  transition:
+    opacity 0.8s ease var(--d, 0ms),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms);
+  will-change: opacity, transform;
+}
+.js-anim .rv-up    { transform: translateY(32px); }
+.js-anim .rv-left  { transform: translateX(-48px); }
+.js-anim .rv-right { transform: translateX(48px); }
+.js-anim .rv-zoom  { transform: scale(0.9) translateY(16px); }
+.js-anim .rv.in    { opacity: 1; transform: none; }
+
+/* Heading underline that "draws" itself */
+.js-anim .rv-line {
+  transform: scaleX(0);
+  transform-origin: var(--o, center);
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms);
+}
+.js-anim .rv-line.in { transform: scaleX(1); }
+
+/* ---------- Hero: image slowly settles on page load ---------- */
+.js-anim .hero-zoom {
+  animation: vk-hero-zoom 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes vk-hero-zoom {
+  from { transform: scale(1.1); }
+  to   { transform: scale(1); }
+}
+
+/* ---------- Gentle floating (About badge + illustration card) ---------- */
+.js-anim .vk-float      { animation: vk-float 4.5s ease-in-out infinite; }
+.js-anim .vk-float-slow { animation: vk-float 6.5s ease-in-out infinite; }
+@keyframes vk-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+/* ---------- Hover touches ---------- */
+#programs article > svg { transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+#programs article:hover > svg { transform: rotate(-8deg) scale(1.12); }
+
+#pathways li > span.rounded-full { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+#pathways li:hover > span.rounded-full {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 8px rgba(121, 184, 59, 0.25);
+}
+
+/* ---------- Scroll progress bar (top of the page) ---------- */
+#vk-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 100%;
+  height: 3px;
+  background: #79b83b;
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* ---------- Safety net for "reduce motion" ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .rv, .rv-line, .hero-zoom, .vk-float, .vk-float-slow {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

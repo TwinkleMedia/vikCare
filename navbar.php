@@ -225,6 +225,36 @@
         </div>
       </li>
 
+      <!-- Desktop L&D Dropdown -->
+      <li class="group relative">
+
+        <button
+          type="button"
+          class="flex items-center gap-1 pb-1 text-[15px] font-medium text-brand-navy transition hover:text-brand-purple"
+          aria-haspopup="true"
+        >
+          L&amp;D
+
+          <svg class="h-3.5 w-3.5 transition group-hover:rotate-180" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd"
+              d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+              clip-rule="evenodd"/>
+          </svg>
+        </button>
+
+        <div class="invisible absolute left-0 top-full z-50 w-72 translate-y-2 rounded-xl bg-white py-2 opacity-0 shadow-lg ring-1 ring-black/5 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+
+          <a href="#" class="block px-4 py-3 text-sm text-brand-navy hover:bg-gray-50 hover:text-brand-purple">
+            ECCE Teacher Training Course
+          </a>
+
+          <a href="#" class="block px-4 py-3 text-sm text-brand-navy hover:bg-gray-50 hover:text-brand-purple">
+            Professional Development Workshops &amp; Seminars
+          </a>
+
+        </div>
+      </li>
+
       <li>
         <a href="#" class="pb-1 text-[15px] font-medium text-brand-navy transition hover:text-brand-purple">
           Our Impact
@@ -375,6 +405,40 @@
 
       </li>
 
+      <!-- Mobile L&D Dropdown -->
+      <li>
+
+        <button
+          id="mobLdBtn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobLd"
+          class="flex w-full items-center justify-between rounded-lg px-3 py-3 font-medium text-brand-navy transition hover:bg-gray-50"
+        >
+          L&amp;D
+
+          <svg id="mobLdChevron" class="h-4 w-4 transition-transform duration-300" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd"
+              d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+              clip-rule="evenodd"/>
+          </svg>
+        </button>
+
+        <ul id="mobLd" class="programs-menu ml-4 border-l border-gray-200 pl-3" aria-hidden="true">
+          <li>
+            <a href="#" class="block rounded-lg px-3 py-2.5 text-sm text-brand-navy hover:bg-gray-50">
+              ECCE Teacher Training Course
+            </a>
+          </li>
+          <li>
+            <a href="#" class="block rounded-lg px-3 py-2.5 text-sm text-brand-navy hover:bg-gray-50">
+              Professional Development Workshops &amp; Seminars
+            </a>
+          </li>
+        </ul>
+
+      </li>
+
       <li>
         <a href="#" class="block rounded-lg px-3 py-3 font-medium text-brand-navy hover:bg-gray-50">
           Our Impact
@@ -422,10 +486,6 @@
   const iconOpen = document.getElementById('iconOpen');
   const iconClose = document.getElementById('iconClose');
 
-  const programsBtn = document.getElementById('mobProgramsBtn');
-  const programsMenu = document.getElementById('mobPrograms');
-  const mobChevron = document.getElementById('mobChevron');
-
   // Toggle Mobile Menu
   function toggleMobileMenu(open) {
     mobileMenu.classList.toggle('open', open);
@@ -450,24 +510,33 @@
     toggleMobileMenu(!isOpen);
   });
 
-  // Close Mobile Programs
-  function closePrograms() {
-    programsMenu.classList.remove('open');
-    mobChevron.classList.remove('rotate-180');
+  // Mobile dropdowns (Programs + L&D)
+  const mobileDropdowns = [
+    { btn: 'mobProgramsBtn', menu: 'mobPrograms', chevron: 'mobChevron' },
+    { btn: 'mobLdBtn',       menu: 'mobLd',       chevron: 'mobLdChevron' }
+  ].map(d => ({
+    btn: document.getElementById(d.btn),
+    menu: document.getElementById(d.menu),
+    chevron: document.getElementById(d.chevron)
+  }));
 
-    programsBtn.setAttribute('aria-expanded', 'false');
-    programsMenu.setAttribute('aria-hidden', 'true');
+  function setDropdown({ btn, menu, chevron }, open) {
+    menu.classList.toggle('open', open);
+    chevron.classList.toggle('rotate-180', open);
+    btn.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-hidden', String(!open));
   }
 
-  // Toggle Mobile Programs Dropdown
-  programsBtn.addEventListener('click', () => {
-    const isOpen = programsBtn.getAttribute('aria-expanded') === 'true';
+  // Kept under the old name so toggleMobileMenu() still works
+  function closePrograms() {
+    mobileDropdowns.forEach(d => setDropdown(d, false));
+  }
 
-    programsMenu.classList.toggle('open', !isOpen);
-    mobChevron.classList.toggle('rotate-180', !isOpen);
-
-    programsBtn.setAttribute('aria-expanded', String(!isOpen));
-    programsMenu.setAttribute('aria-hidden', String(isOpen));
+  mobileDropdowns.forEach(d => {
+    d.btn.addEventListener('click', () => {
+      const isOpen = d.btn.getAttribute('aria-expanded') === 'true';
+      setDropdown(d, !isOpen);
+    });
   });
 
   // Close Menu When Clicking Navigation Links
